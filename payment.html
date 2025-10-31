@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>💳 Payment Page</h1>
+  </header>
+
+  <main class="center">
+    <div id="route-details"></div>
+
+    <form>
+      <input type="text" placeholder="Card Number" required><br>
+      <input type="text" placeholder="Name on Card" required><br>
+      <input type="month" required><br>
+      <input type="number" placeholder="CVV" required><br>
+      <button type="button" onclick="confirmPayment()">Pay Now</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Live Bus Tracking</p>
+  </footer>
+
+  <script>
+    // Display selected route details
+    const route = JSON.parse(localStorage.getItem("selectedRoute"));
+    if (route) {
+      document.getElementById("route-details").innerHTML = `
+        <h2>${route.name}</h2>
+        <p><b>From:</b> ${route.from}</p>
+        <p><b>To:</b> ${route.to}</p>
+        <p><b>Departure:</b> ${route.time}</p>
+        <p><b>Fare:</b> ₹${route.price}</p>
+      `;
+    }
+
+    function confirmPayment() {
+      alert("✅ Payment Successful! Your ticket has been booked.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
